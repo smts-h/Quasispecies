@@ -30,8 +30,10 @@ os.makedirs(OUT, exist_ok=True)
 # ---------------------------------------------------------------------------
 def fig_dynamics(L: int = 10, s: float = 1.0, T: int = 200,
                  mu_list=(0.0, 0.01, 0.05, 0.1, 0.25)):
+    sA, sB = 2.0, 1.4
     H = qs.hamming_distance_matrix(L)
-    f = qs.landscape_two_peaks(L, master=0, s=s)
+    f = qs.landscape_two_peaks(L, master_a=0, master_b=(1 << L) - 1,
+                            s_a=sA, s_b=sB, plateau_radius=1, H=H)
     # start as a delta on the worst sequence — i.e. the all-ones string
     x0 = np.zeros(1 << L)
     x0[(1 << L) - 1] = 1.0
