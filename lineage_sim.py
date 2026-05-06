@@ -117,8 +117,8 @@ def build_landscape(L: int, s: float, landscape: str, H: np.ndarray) -> np.ndarr
 # UI
 # ---------------------------------------------------------------------------
 def build_ui():
-    state = dict(L=4, mu=0.05, s=2.0, landscape="single_peak",
-                 N=500, T=300, K=5, seed=0)
+    state = dict(L=6, mu=0.2, s=1.0, landscape="two_peaks",
+                 N=3000, T=300, K=12, seed=0)
     res: dict = {}
 
     fig = plt.figure(figsize=(14, 9))
@@ -195,7 +195,7 @@ def build_ui():
         ax_dist.set_ylabel("frequency")
         l1_end = float(np.abs(emp_end - res["v_eq"]).sum())
         ax_dist.set_title(f"Equilibrium vs. empirical distribution    "
-                          f"(N={state['N']}, |diff|_1={l1_end:.3f})",
+                          f"(N={state['N']}, mu={state['mu']})",
                           fontsize=10)
         ax_dist.legend(fontsize=8, loc="upper right")
 

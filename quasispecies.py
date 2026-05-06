@@ -1,24 +1,3 @@
-"""
-Core library for Quasispecies simulation on binary genomes.
-
-Conventions
------------
-* A genome is a binary string of length L, encoded as an integer 0..2^L - 1.
-* The state of the population is a probability vector x of length S = 2^L,
-  where x[i] is the frequency of genome i.
-* Fitness landscape:  f[i] >= 0  is the replication rate of genome i.
-* Mutation matrix:    Q[j, i] = Pr(parent j -> child i) per replication.
-* Quasispecies equation (discrete-time, Eigen 1971):
-
-        x_i(t+1) = (1 / phi(t)) * sum_j  Q[j, i] * f[j] * x_j(t)
-
-  with phi(t) = sum_j f[j] * x_j(t) = <f>(t)  (the mean fitness).
-
-  In matrix form:   x(t+1) = (W x(t)) / (1^T W x(t)),
-  where W = Q^T diag(f).  The equilibrium is the (normalised) Perron
-  eigenvector of W; its eigenvalue is the equilibrium mean fitness.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -115,29 +94,10 @@ def landscape_two_peaks(L: int, master_a: int = 0, master_b: int | None = None,
     return f
 
 
-def landscape_random_rugged(L: int, seed: int = 0,
-                            mean: float = 1.0, scale: float = 0.3) -> np.ndarray:
-    """Lognormal random fitnesses — a rugged, multi-peak landscape."""
-    rng = np.random.default_rng(seed)
-    f = rng.lognormal(mean=np.log(mean), sigma=scale, size=1 << L)
-    return f
-
-
-def landscape_additive(L: int, weights: np.ndarray | None = None,
-                       seed: int = 0) -> np.ndarray:
-    """Smooth additive landscape: f(g) = 1 + sum_k w_k * g_k.  No epistasis."""
-    rng = np.random.default_rng(seed)
-    if weights is None:
-        weights = rng.uniform(0.0, 1.0, size=L)
-    G = all_genomes(L)
-    return 1.0 + G @ weights
-
 
 LANDSCAPES = {
     "single_peak":  landscape_single_peak,
     "two_peaks":    landscape_two_peaks,
-    "additive":     landscape_additive,
-    "random":       landscape_random_rugged,
 }
 
 

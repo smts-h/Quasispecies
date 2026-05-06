@@ -59,10 +59,6 @@ class AppState:
             self.f = qs.landscape_two_peaks(L, master_a=0, master_b=(1 << L) - 1,
                                             s_a=self.s, s_b=0.6 * self.s,
                                             plateau_radius=1, H=self.H)
-        elif self.landscape == "additive":
-            self.f = qs.landscape_additive(L, seed=0)
-        elif self.landscape == "random":
-            self.f = qs.landscape_random_rugged(L, seed=1, scale=0.4)
         else:
             raise ValueError(self.landscape)
         self.Q = qs.mutation_matrix(L, self.mu, self.H)
@@ -127,7 +123,7 @@ def build_ui():
     sS  = Slider(ax_s,  "s (fitness advantage)",
                  0.0, 5.0, valinit=state.s)
     radio = RadioButtons(ax_radio,
-                         ("single_peak", "two_peaks", "additive", "random"),
+                         ("single_peak", "two_peaks"),
                          active=0)
     btn_run   = Button(ax_run,   "Run")
     btn_eq    = Button(ax_eq,    "Equilibrium")
